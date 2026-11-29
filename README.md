@@ -18,75 +18,88 @@
       min-height: 100dvh;
       color: #fff;
       display: flex; flex-direction: column; align-items: center;
-      padding: 10px;
-      padding-top: max(10px, env(safe-area-inset-top));
-      padding-bottom: max(10px, env(safe-area-inset-bottom));
-      padding-left: max(10px, env(safe-area-inset-left));
-      padding-right: max(10px, env(safe-area-inset-right));
+      padding: 6px;
+      padding-top: max(6px, env(safe-area-inset-top));
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+      padding-left: max(6px, env(safe-area-inset-left));
+      padding-right: max(6px, env(safe-area-inset-right));
     }
     body.shake { animation: shake 0.4s ease; }
     @keyframes shake {
       0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)}
       60%{transform:translateX(-6px)} 80%{transform:translateX(6px)}
     }
-    h1 { font-size: 1.6rem; margin: 8px 0; text-shadow: 0 0 10px #e94560; letter-spacing: 1px; }
+    h1 {
+      font-size: clamp(1.05rem, 4.5vw, 1.5rem) !important;
+      margin: 4px 0 6px;
+      text-shadow: 0 0 10px #e94560;
+      letter-spacing: 1px;
+      text-align: center;
+    }
     .coin-bar {
       background: rgba(255,215,0,0.15); border: 1px solid #ffd700;
-      padding: 6px 16px; border-radius: 20px; margin-bottom: 8px; font-size: 1.05rem;
+      padding: 5px 12px; border-radius: 20px; margin-bottom: 6px;
+      font-size: clamp(0.9rem, 3.8vw, 1.05rem);
+      width: min(100%, 400px);
+      text-align: center;
     }
     .coin-bar strong { color: #ffd700; }
     .title-bar {
       background: rgba(233,69,96,0.2); border: 1px solid #e94560;
-      padding: 5px 14px; border-radius: 20px; margin-bottom: 12px; font-size: 0.95rem;
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 8px;
+      font-size: clamp(0.8rem, 3.5vw, 0.95rem);
+      width: min(100%, 400px);
+      text-align: center;
     }
     .title-bar strong { color: #ff9f43; }
     .screen {
       width: 100%;
-      max-width: min(420px, 100vw - 20px);
+      max-width: min(420px, 100%);
       display: none;
     }
     .screen.active { display: block; }
     canvas {
       display: block;
       margin: 0 auto;
+      width: 100% !important;
       max-width: 100%;
-      height: auto;
+      height: auto !important;
       border-radius: 12px;
       touch-action: none;
     }
     .btn {
       background: linear-gradient(135deg, #e94560, #c23a51); color: #fff; border: none;
-      padding: 12px 24px; font-size: 1rem; border-radius: 30px; cursor: pointer;
+      padding: clamp(8px, 2.2vw, 12px) clamp(14px, 4vw, 22px);
+      font-size: clamp(0.85rem, 3.5vw, 1rem);
+      border-radius: 30px; cursor: pointer;
       font-weight: bold; box-shadow: 0 4px 12px rgba(233,69,96,0.4); transition: .2s;
-      margin: 6px;
+      margin: 4px;
     }
     .btn:hover { transform: translateY(-2px); }
     .btn:disabled { background: #555; box-shadow: none; cursor: not-allowed; transform: none; }
     .btn.secondary { background: linear-gradient(135deg, #3a3a5a, #2a2a4a); box-shadow: none; }
     .btn.gold { background: linear-gradient(135deg, #f1c40f, #e67e22); color: #222; }
 
-    .hub-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .hub-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
     .game-card {
-      background: rgba(255,255,255,0.08); border-radius: 14px; padding: 14px 16px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .game-card .info { flex: 1; }
-    .game-card .title { font-size: 1.1rem; font-weight: bold; }
-    .game-card .desc { font-size: 0.8rem; opacity: 0.75; margin-top: 2px; }
+    .game-card .info { flex: 1; min-width: 0; }
+    .game-card .title { font-size: clamp(0.95rem, 4vw, 1.1rem); font-weight: bold; }
+    .game-card .desc { font-size: clamp(0.7rem, 3vw, 0.8rem); opacity: 0.75; margin-top: 2px; }
     .game-card.locked { opacity: 0.55; }
 
     .info-bar {
-      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px;
-      font-size: clamp(0.8rem, 3.5vw, 0.95rem);
+      display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 8px;
+      font-size: clamp(0.75rem, 3.2vw, 0.95rem);
     }
-    .info-bar span { background: rgba(255,255,255,0.1); padding: 5px 10px; border-radius: 16px; }
-    #msg { height: 28px; text-align: center; font-weight: bold; margin: 8px 0; color: #ffd700; }
-    h1 { font-size: clamp(1.2rem, 5vw, 1.6rem) !important; }
-    .btn { font-size: clamp(0.9rem, 3.5vw, 1rem); padding: clamp(10px, 2.5vw, 12px) clamp(16px, 4vw, 24px); }
+    .info-bar span { background: rgba(255,255,255,0.1); padding: 4px 9px; border-radius: 16px; }
+    #msg { height: 24px; text-align: center; font-weight: bold; margin: 6px 0; color: #ffd700; font-size: clamp(0.85rem, 3.5vw, 1rem); }
 
     .grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(6px, 2vw, 10px);
-      width: min(92vw, 360px); margin: 0 auto 12px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(6px, 1.8vw, 10px);
+      width: min(96vw, 360px); margin: 0 auto 8px;
     }
     .hole {
       aspect-ratio: 1; background: #2a2a4a; border-radius: 50%; position: relative;
@@ -95,7 +108,7 @@
     }
     .mole {
       position: absolute; bottom: -100%; left: 50%; transform: translateX(-50%);
-      font-size: clamp(1.6rem, 8vw, 2.4rem); transition: bottom 0.15s ease-out;
+      font-size: clamp(1.5rem, 9vw, 2.4rem); transition: bottom 0.15s ease-out;
     }
     .mole.up { bottom: 8%; }
     .mole.hit { animation: hit 0.3s ease; }
@@ -1899,18 +1912,19 @@
     }
 
     function fitAllCanvases() {
-      // 画面幅に合わせてキャンバスの表示サイズを調整（内部解像度は維持）
-      const maxW = Math.min(window.innerWidth - 24, 420);
+      // スマホ幅いっぱいに寄せる（左右余白は最小）
+      const maxW = Math.min(window.innerWidth - 12, 420);
       document.querySelectorAll('canvas').forEach(c => {
-        const ratio = c.height / c.width;
-        const w = Math.min(maxW, c.width);
+        const ratio = c.height / (c.width || 1);
+        const w = maxW;
         c.style.width = w + 'px';
-        c.style.height = (w * ratio) + 'px';
+        c.style.height = Math.min(w * ratio, window.innerHeight * 0.55) + 'px';
       });
-      // メインUI幅
       document.querySelectorAll('.screen').forEach(s => {
-        s.style.maxWidth = Math.min(420, window.innerWidth - 20) + 'px';
+        s.style.maxWidth = maxW + 'px';
       });
+      const grid = document.getElementById('moleGrid');
+      if (grid) grid.style.width = Math.min(maxW, 360) + 'px';
     }
 
     function init() {
@@ -3215,3 +3229,4 @@
     init();
   </script>
 </body>
+</html>
