@@ -180,17 +180,25 @@
     .overlay {
       position: fixed; inset: 0; background: rgba(10,15,30,0.92);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      z-index: 20; text-align: center; padding: 20px;
+      z-index: 20; text-align: center; padding: 14px;
     }
-    .overlay h2 { font-size: 1.7rem; color: #e94560; margin-bottom: 10px; }
-    .overlay p { margin-bottom: 16px; line-height: 1.6; }
+    .overlay h2 { font-size: clamp(1.2rem, 5vw, 1.6rem); color: #e94560; margin-bottom: 8px; }
+    .overlay p { margin-bottom: 12px; line-height: 1.45; font-size: clamp(0.85rem, 3.5vw, 1rem); }
     .hidden { display: none !important; }
-    .diff-btns { display: flex; gap: 8px; margin-bottom: 14px; justify-content: center; }
+    .diff-btns { display: flex; gap: 6px; margin-bottom: 12px; justify-content: center; flex-wrap: wrap; }
     .diff-btns button {
-      padding: 8px 16px; font-size: 0.9rem; background: #3a3a5a; border: none;
+      padding: 7px 14px; font-size: 0.85rem; background: #3a3a5a; border: none;
       color: #fff; border-radius: 20px; cursor: pointer;
     }
     .diff-btns button.active { background: linear-gradient(135deg, #e94560, #c23a51); }
+    /* スマホで全体を画面内に収める */
+    @media (max-height: 750px) {
+      body { padding: 4px; }
+      h1 { margin: 2px 0 4px !important; }
+      .coin-bar, .title-bar { margin-bottom: 4px; padding-top: 3px; padding-bottom: 3px; }
+      .info-bar { margin-bottom: 4px; }
+      #msg { height: 20px; margin: 4px 0; }
+    }
   </style>
 </head>
 <body>
@@ -1912,19 +1920,34 @@
     }
 
     function fitAllCanvases() {
-      // スマホ幅いっぱいに寄せる（左右余白は最小）
-      const maxW = Math.min(window.innerWidth - 12, 420);
-      document.querySelectorAll('canvas').forEach(c => {
-        const ratio = c.height / (c.width || 1);
-        const w = maxW;
-        c.style.width = w + 'px';
-        c.style.height = Math.min(w * ratio, window.innerHeight * 0.55) + 'px';
-      });
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const maxW = Math.min(vw - 10, 420);
+      // ヘッダー（コイン・称号・タイトル・情報バー）の概算
+      const chromeH = 120;
+      const availH = Math.max(160, vh - chromeH);
+
       document.querySelectorAll('.screen').forEach(s => {
         s.style.maxWidth = maxW + 'px';
       });
+
+      document.querySelectorAll('canvas').forEach(c => {
+        const ratio = c.height / (c.width || 1);
+        let w = maxW;
+        let h = w * ratio;
+        if (h > availH * 0.75) {
+          h = availH * 0.75;
+          w = h / ratio;
+        }
+        c.style.width = Math.floor(w) + 'px';
+        c.style.height = Math.floor(h) + 'px';
+      });
+
       const grid = document.getElementById('moleGrid');
-      if (grid) grid.style.width = Math.min(maxW, 360) + 'px';
+      if (grid) {
+        const side = Math.min(maxW, availH * 0.72, 340);
+        grid.style.width = Math.floor(side) + 'px';
+      }
     }
 
     function init() {
