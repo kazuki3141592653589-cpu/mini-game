@@ -97,8 +97,8 @@
     #msg { height: 24px; text-align: center; font-weight: bold; margin: 6px 0; color: #ffd700; font-size: clamp(0.85rem, 3.5vw, 1rem); }
 
     .grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      width: min(72vw, 260px); margin: 0 auto 6px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      width: min(85vw, 320px); margin: 0 auto 8px;
     }
     .hole {
       aspect-ratio: 1; background: #2a2a4a; border-radius: 50%; position: relative;
@@ -107,7 +107,7 @@
     }
     .mole {
       position: absolute; bottom: -100%; left: 50%; transform: translateX(-50%);
-      font-size: clamp(1.1rem, 6.5vw, 1.8rem); transition: bottom 0.15s ease-out;
+      font-size: clamp(1.4rem, 7.5vw, 2.1rem); transition: bottom 0.15s ease-out;
     }
     .mole.up { bottom: 8%; }
     .mole.hit { animation: hit 0.3s ease; }
@@ -1944,8 +1944,8 @@
 
       const grid = document.getElementById('moleGrid');
       if (grid) {
-        // 縦スクロールなしで収めるため穴を小さめに
-        const side = Math.min(maxW * 0.72, availH * 0.48, 260);
+        // 押しやすく、かつ縦に収まるサイズ
+        const side = Math.min(maxW * 0.88, availH * 0.55, 320);
         grid.style.width = Math.floor(side) + 'px';
       }
     }
