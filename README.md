@@ -98,17 +98,17 @@
     #msg { height: 24px; text-align: center; font-weight: bold; margin: 6px 0; color: #ffd700; font-size: clamp(0.85rem, 3.5vw, 1rem); }
 
     .grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(6px, 1.8vw, 10px);
-      width: min(96vw, 360px); margin: 0 auto 8px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      width: min(72vw, 260px); margin: 0 auto 6px;
     }
     .hole {
       aspect-ratio: 1; background: #2a2a4a; border-radius: 50%; position: relative;
-      overflow: hidden; border: 3px solid #3a3a5a; box-shadow: inset 0 6px 12px rgba(0,0,0,0.4);
+      overflow: hidden; border: 2px solid #3a3a5a; box-shadow: inset 0 4px 8px rgba(0,0,0,0.4);
       cursor: pointer;
     }
     .mole {
       position: absolute; bottom: -100%; left: 50%; transform: translateX(-50%);
-      font-size: clamp(1.5rem, 9vw, 2.4rem); transition: bottom 0.15s ease-out;
+      font-size: clamp(1.1rem, 6.5vw, 1.8rem); transition: bottom 0.15s ease-out;
     }
     .mole.up { bottom: 8%; }
     .mole.hit { animation: hit 0.3s ease; }
@@ -1945,7 +1945,8 @@
 
       const grid = document.getElementById('moleGrid');
       if (grid) {
-        const side = Math.min(maxW, availH * 0.72, 340);
+        // 縦スクロールなしで収めるため穴を小さめに
+        const side = Math.min(maxW * 0.72, availH * 0.48, 260);
         grid.style.width = Math.floor(side) + 'px';
       }
     }
